@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <!-- ============================================================
+       HEAD: informazioni per il browser (non si vedono nella pagina)
+       ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nome del Brand · Creazioni all'uncinetto</title>
+  <meta name="description" content="Creazioni all'uncinetto fatte a mano con amore: borse, accessori e decorazioni natalizie.">
+
+  <!-- Font da Google Fonts: funzionano anche su GitHub Pages -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Il nostro foglio di stile -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER: logo + menu di navigazione
+       ============================================================ -->
+  <header class="header">
+    <div class="contenitore header__riga">
+      <a href="#home" class="logo">
+        <span class="logo__gomitolo" aria-hidden="true"></span>
+        Nome del Brand
+      </a>
+
+      <!-- Bottone "hamburger" visibile solo su smartphone -->
+      <button class="menu-toggle" aria-label="Apri il menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav">
+        <a href="#lavori">I miei lavori</a>
+        <a href="#chi-sono">Chi sono</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         HERO: la prima cosa che si vede aprendo il sito
+         ============================================================ -->
+    <section class="hero" id="home">
+      <div class="contenitore hero__griglia">
+        <div class="hero__testo">
+          <p class="etichetta">Fatto a mano, punto dopo punto</p>
+          <h1>Piccole cose morbide,<br><em>create con il cuore</em></h1>
+          <p class="hero__sottotitolo">
+            Borse, accessori e decorazioni all'uncinetto. Ogni pezzo è unico,
+            nato da un gomitolo e da tanta pazienza.
+          </p>
+          <div class="hero__bottoni">
+            <a href="#lavori" class="bottone">Guarda i lavori</a>
+            <a href="#contatti" class="bottone bottone--secondario">Scrivimi</a>
+          </div>
+        </div>
+
+        <!-- Illustrazione disegnata in SVG (file img/gomitoli.svg) -->
+        <div class="hero__illustrazione">
+          <img src="img/gomitoli.svg" alt="Tre gomitoli di lana e un uncinetto">
+        </div>
+      </div>
+
+      <!-- Onda decorativa in fondo alla sezione -->
+      <svg class="onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"></path>
+      </svg>
+    </section>
+
+
+    <!-- ============================================================
+         I MIEI LAVORI: la galleria con descrizione a fianco
+         ============================================================ -->
+    <section class="sezione" id="lavori">
+      <div class="contenitore">
+        <header class="sezione__titolo">
+          <p class="etichetta">Galleria</p>
+          <h2>I miei lavori</h2>
+          <p>Ogni creazione ha la sua storia. Eccone alcune.</p>
+        </header>
+
+        <!-- Filtri: il valore di data-filtro deve combaciare con data-categoria dei lavori -->
+        <div class="filtri" role="group" aria-label="Filtra per categoria">
+          <button class="filtro attivo" data-filtro="tutti">Tutti</button>
+          <button class="filtro" data-filtro="borse">Borse</button>
+          <button class="filtro" data-filtro="natale">Natale</button>
+        </div>
+
+        <div class="lavori">
+
+          <!-- ================================================
+               UN LAVORO = UN BLOCCO <article>.
+               Per aggiungerne uno: copia da <article> a </article>,
+               incollalo sotto e cambia foto, titolo e testi.
+               ================================================ -->
+          <article class="lavoro" data-categoria="borse">
+            <div class="lavoro__immagine">
+              <img src="img/borsa-azzurro-mare.jpg" alt="Borsetta all'uncinetto blu e azzurra con manico intrecciato" loading="lazy">
+            </div>
+            <div class="lavoro__testo">
+              <p class="lavoro__categoria">Borse</p>
+              <h3>Azzurro come il mare</h3>
+              <p>
+                Una borsetta a mano lavorata con due fili intrecciati, blu profondo e azzurro chiaro, che insieme creano un effetto mosso come le onde. Il manico è ricavato direttamente nella lavorazione.
+              </p>
+              <ul class="dettagli">
+                <li><strong>Filato:</strong> fettuccia bicolore</li>
+                <li><strong>Colori:</strong> blu e azzurro</li>
+                <li><strong>Manico:</strong> integrato</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="lavoro" data-categoria="borse">
+            <div class="lavoro__immagine">
+              <img src="img/borsa-panna-bambu.jpg" alt="Borsa panna all'uncinetto con manici tondi in bambù" loading="lazy">
+            </div>
+            <div class="lavoro__testo">
+              <p class="lavoro__categoria">Borse</p>
+              <h3>Borsa panna con manici in bambù</h3>
+              <p>
+                Una borsa capiente color panna, con un motivo a rilievo che disegna una cornice sul davanti. I manici tondi in bambù le danno un tocco naturale ed estivo.
+              </p>
+              <ul class="dettagli">
+                <li><strong>Filato:</strong> fettuccia</li>
+                <li><strong>Colore:</strong> panna</li>
+                <li><strong>Manici:</strong> bambù</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="lavoro" data-categoria="borse">
+            <div class="lavoro__immagine">
+              <img src="img/borsa-ventaglio.jpg" alt="Borsa a ventaglio color cioccolato con manico ambrato" loading="lazy">
+            </div>
+            <div class="lavoro__testo">
+              <p class="lavoro__categoria">Borse</p>
+              <h3>Borsa a ventaglio</h3>
+              <p>
+                Una borsa a mezzaluna color cioccolato, con le coste in rilievo che si aprono come un ventaglio. Il manico in resina ambrata la rende elegante anche per la sera.
+              </p>
+              <ul class="dettagli">
+                <li><strong>Filato:</strong> fettuccia</li>
+                <li><strong>Colore:</strong> marrone cioccolato</li>
+                <li><strong>Manico:</strong> resina ambrata</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="lavoro" data-categoria="borse">
+            <div class="lavoro__immagine">
+              <img src="img/borsetta-bordeaux.jpg" alt="Borsetta all'uncinetto color bordeaux" loading="lazy">
+            </div>
+            <div class="lavoro__testo">
+              <p class="lavoro__categoria">Borse</p>
+              <h3>Borsetta bordeaux</h3>
+              <p>
+                Linee semplici e un colore caldo: una borsetta compatta color vinaccia, con la presa ricavata nella lavorazione. Morbida e facile da abbinare.
+              </p>
+              <ul class="dettagli">
+                <li><strong>Filato:</strong> fettuccia</li>
+                <li><strong>Colore:</strong> bordeaux</li>
+                <li><strong>Manico:</strong> integrato</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="lavoro" data-categoria="borse">
+            <div class="lavoro__immagine">
+              <img src="img/borsa-ruggine-leopardata.jpg" alt="Borsa a tracolla color ruggine con tracolla leopardata" loading="lazy">
+            </div>
+            <div class="lavoro__testo">
+              <p class="lavoro__categoria">Borse</p>
+              <h3>Tracolla ruggine e leopardo</h3>
+              <p>
+                Una borsa a tracolla con patta, nel colore ruggine, completata da una tracolla leopardata e da nappine nello stesso filato. Pratica per tutti i giorni.
+              </p>
+              <ul class="dettagli">
+                <li><strong>Filato:</strong> fettuccia</li>
+                <li><strong>Colore:</strong> ruggine</li>
+                <li><strong>Tracolla:</strong> fantasia leopardata, removibile</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="lavoro" data-categoria="natale">
+            <div class="lavoro__immagine">
+              <img src="img/pallina-natale.jpg" alt="Pallina di Natale soffice con fiocco in velluto bordeaux" loading="lazy">
+            </div>
+            <div class="lavoro__testo">
+              <p class="lavoro__categoria">Natale</p>
+              <h3>Pallina di Natale</h3>
+              <p>
+                Una pallina da appendere all'albero, morbidissima al tatto, chiusa da un grande fiocco in velluto bordeaux. Un pensiero perfetto da regalare.
+              </p>
+              <ul class="dettagli">
+                <li><strong>Filato:</strong> effetto pelliccia</li>
+                <li><strong>Colore:</strong> tortora</li>
+                <li><strong>Dettaglio:</strong> fiocco in velluto</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         CHI SONO
+         ============================================================ -->
+    <section class="sezione sezione--chiara" id="chi-sono">
+      <div class="contenitore chi-sono">
+        <div class="chi-sono__immagine segnaposto segnaposto--tondo">
+          <span>Tua foto</span>
+        </div>
+        <div>
+          <p class="etichetta">Chi sono</p>
+          <h2>Ciao, sono [Nome]</h2>
+          <p>
+            Ho imparato a lavorare all'uncinetto [quando / da chi]. Quello che
+            era un passatempo è diventato la mia passione: mi rilassa, mi fa
+            sentire creativa e mi permette di regalare qualcosa di davvero unico.
+          </p>
+          <p>
+            Qui raccolgo i lavori di cui vado più fiera. Se ti piace qualcosa
+            o hai un'idea da realizzare insieme, scrivimi!
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         CONTATTI / SOCIAL
+         Sostituisci i link "#" con gli indirizzi veri dei profili
+         ============================================================ -->
+    <section class="sezione" id="contatti">
+      <div class="contenitore contatti">
+        <p class="etichetta">Contatti</p>
+        <h2>Restiamo in contatto</h2>
+        <p>Seguimi sui social per vedere i lavori in corso, o scrivimi per una richiesta personalizzata.</p>
+
+        <div class="social">
+          <a href="#" class="social__link" target="_blank" rel="noopener">Instagram</a>
+          <a href="#" class="social__link" target="_blank" rel="noopener">TikTok</a>
+          <a href="#" class="social__link" target="_blank" rel="noopener">Facebook</a>
+          <a href="mailto:indirizzo@email.it" class="social__link">Email</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <p>© <span id="anno"></span> Nome del Brand · Fatto a mano con amore e tanto filo</p>
+  </footer>
+
+  <!-- Il JavaScript va in fondo, così la pagina si carica prima -->
+  <script src="script.js"></script>
+</body>
+</html>
